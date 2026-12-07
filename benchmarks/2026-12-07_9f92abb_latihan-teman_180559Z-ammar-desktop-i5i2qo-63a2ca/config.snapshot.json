@@ -1,0 +1,5 @@
+{
+  "command": "python -c print('uji latihan berhasil')",
+  "repeat": 3,
+  "warmup": 1
+}

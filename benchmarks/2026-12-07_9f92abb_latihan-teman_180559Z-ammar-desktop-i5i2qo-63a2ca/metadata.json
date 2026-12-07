@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-12-07_9f92abb_latihan-teman_180559Z-ammar-desktop-i5i2qo-63a2ca",
+  "scenario_name": "latihan-teman",
+  "created_at_utc": "2026-12-07T18:05:59Z",
+  "created_at_local": "2026-12-08T01:05:59+07:00",
+  "status": "completed",
+  "git": {
+    "commit_hash": "9f92abb15e047dc6e843bca5ba23703540d0f9f4",
+    "commit_short": "9f92abb",
+    "branch": "latihan/bench-teman",
+    "is_dirty": false
+  },
+  "environment": {
+    "hostname": "DESKTOP-I5I2QO6",
+    "username": "ammar",
+    "os": "Windows 11 (10.0.26300)",
+    "arch": "AMD64",
+    "cpu_model": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cpu_cores_logical": 12,
+    "ram_total_gb": 15.74,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "runtime": "Python 3.14.5"
+  },
+  "parameters": {
+    "command": "python -c print('uji latihan berhasil')",
+    "repeat": 3,
+    "warmup": 1
+  },
+  "metrics": {
+    "latency_p50_ms": 32.585,
+    "latency_p95_ms": 32.717,
+    "latency_mean_ms": 32.524,
+    "latency_min_ms": 32.255,
+    "latency_max_ms": 32.732,
+    "throughput_req_per_sec": 30.183,
+    "accuracy_pct": null,
+    "f1_macro": null,
+    "peak_memory_mb": null,
+    "error_rate_pct": 0.0
+  },
+  "notes": "Latihan alur PR benchmark ke branch dulu"
+}
