@@ -1,0 +1,54 @@
+name: Benchmark CI & Summary
+
+on:
+  pull_request:
+    branches: [main, develop, 'develop/main', 'docs/contributing']
+    paths:
+      - 'benchmarks/**'
+      - 'scripts/**'
+      - '.github/workflows/benchmark-ci.yml'
+  push:
+    branches: [main, develop, 'develop/main', 'docs/contributing']
+    paths:
+      - 'benchmarks/**'
+      - 'scripts/**'
+      - '.github/workflows/benchmark-ci.yml'
+  workflow_dispatch:
+
+# Hak akses minimal (read-only): workflow hanya memverifikasi & membuat ringkasan,
+# tidak pernah mengubah isi repositori atau melakukan push otomatis.
+permissions:
+  contents: read
+
+jobs:
+  verify-and-summarize:
+    name: Validasi & Komparasi Benchmark
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil kode repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cek struktur dasar repositori
+        run: |
+          test -f README.md
+          test -d benchmarks
+          test -d scripts
+
+      - name: Validasi keunikan folder, skema metadata, & batas ukuran file
+        run: python scripts/validate_benchmarks.py --strict-ci --max-size-kb 2048
+
+      - name: Buat tabel perbandingan otomatis di GitHub Step Summary
+        run: |
+          {
+            echo "## 📊 Ringkasan Perbandingan Hasil Benchmark"
+            echo ""
+            python scripts/compare_benchmarks.py
+            echo ""
+            echo "_Dihasilkan otomatis oleh GitHub Actions dari file \`benchmarks/*/metadata.json\`._"
+          } >> "$GITHUB_STEP_SUMMARY"

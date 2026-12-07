@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "YYYY-MM-DD_<commit-short>_<nama-run>_<HHMMSS>Z-<actor>-<uid6>",
+  "scenario_name": "<nama-run>",
+  "created_at_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "created_at_local": "YYYY-MM-DDTHH:MM:SS+07:00",
+  "status": "initialized",
+  "git": {
+    "commit_hash": "<40-char-sha-atau-nogit>",
+    "commit_short": "<7-char-sha-atau-nogit>",
+    "branch": "<nama-branch>",
+    "is_dirty": false
+  },
+  "environment": {
+    "hostname": "<nama-mesin>",
+    "username": "<nama-user>",
+    "os": "<sistem-operasi>",
+    "arch": "<arsitektur-cpu>",
+    "cpu_model": "<model-cpu>",
+    "cpu_cores_logical": 0,
+    "ram_total_gb": null,
+    "gpu": "CPU-only",
+    "runtime": "<versi-python-atau-runtime>"
+  },
+  "parameters": {
+    "dataset": "isi-nama-dataset",
+    "sample_size": 1000,
+    "batch_size": 32,
+    "concurrency": 1,
+    "seed": 42
+  },
+  "metrics": {
+    "latency_p50_ms": null,
+    "latency_p95_ms": null,
+    "throughput_req_per_sec": null,
+    "accuracy_pct": null,
+    "f1_macro": null,
+    "peak_memory_mb": null,
+    "error_rate_pct": null
+  },
+  "notes": "Tuliskan tujuan pengujian atau perubahan utama yang diuji pada run ini."
+}

@@ -22,3 +22,96 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# === BENCHMARK RULES START ===
+# Aturan .gitignore khusus repositori / folder hasil benchmark.
+# Jika repo sudah memiliki .gitignore, gabungkan blok ini ke akhir file
+# (lihat panduan penggabungan aman di README.md, JANGAN menimpa dengan `>`).
+
+# 1. Cache, file kompilasi sementara, dan file editor/OS
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 2. Artefak build, virtual environment, dan dependensi
+build/
+dist/
+out/
+target/
+*.egg-info/
+.venv/
+venv/
+env/
+node_modules/
+vendor/
+
+# 3. File kredensial & rahasia (wajib aman, jangan pernah masuk repo)
+.env
+.env.*
+!.env.example
+.secrets/
+*.secret
+*.pem
+*.key
+*credentials*.json
+
+# 4. Log mentah berukuran besar, dump model, dataset sementara, dan cache run
+benchmarks/**/raw/
+benchmarks/**/tmp/
+benchmarks/**/cache/
+benchmarks/**/checkpoints/
+benchmarks/**/*.log
+benchmarks/**/*.out
+benchmarks/**/*.err
+benchmarks/**/*.trace
+benchmarks/**/*.prof
+benchmarks/**/*.jsonl
+benchmarks/**/*.parquet
+benchmarks/**/*.feather
+benchmarks/**/*.h5
+benchmarks/**/*.hdf5
+benchmarks/**/*.pt
+benchmarks/**/*.pth
+benchmarks/**/*.onnx
+benchmarks/**/*.bin
+benchmarks/**/*.ckpt
+benchmarks/**/*.safetensors
+benchmarks/**/*.pkl
+benchmarks/**/*.joblib
+benchmarks/**/*.zip
+benchmarks/**/*.tar
+benchmarks/**/*.tar.gz
+benchmarks/**/*.tgz
+benchmarks/**/*.7z
+benchmarks/**/*.sql
+benchmarks/**/*.sqlite
+benchmarks/**/*.db
+
+# 5. Pengecualian eksplisit (WHITELIST) agar metadata & ringkasan hasil
+#    yang perlu dibandingkan TIDAK ikut terabaikan
+!benchmarks/
+!benchmarks/README.md
+!benchmarks/schema/
+!benchmarks/schema/*.schema.json
+!benchmarks/templates/
+!benchmarks/templates/*.template.json
+!benchmarks/templates/*.template.md
+!benchmarks/*/metadata.json
+!benchmarks/*/summary.md
+!benchmarks/*/metrics.csv
+!benchmarks/*/config.snapshot.json
+# === BENCHMARK RULES END ===

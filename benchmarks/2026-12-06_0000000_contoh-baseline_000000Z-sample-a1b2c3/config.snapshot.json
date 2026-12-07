@@ -1,0 +1,7 @@
+{
+  "dataset": "ulasan-kuliner-val-1k",
+  "sample_size": 1000,
+  "batch_size": 32,
+  "concurrency": 4,
+  "seed": 42
+}

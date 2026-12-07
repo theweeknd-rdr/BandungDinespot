@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-12-06_0000000_contoh-baseline_000000Z-sample-a1b2c3",
+  "scenario_name": "contoh-baseline",
+  "created_at_utc": "2026-12-06T00:00:00Z",
+  "created_at_local": "2026-12-06T07:00:00+07:00",
+  "status": "completed",
+  "git": {
+    "commit_hash": "0000000000000000000000000000000000000000",
+    "commit_short": "0000000",
+    "branch": "example-template",
+    "is_dirty": false
+  },
+  "environment": {
+    "hostname": "sample-host",
+    "username": "sample",
+    "os": "Windows 11 (10.0.22631)",
+    "arch": "AMD64",
+    "cpu_model": "Sample x86_64 Processor",
+    "cpu_cores_logical": 8,
+    "ram_total_gb": 16.0,
+    "gpu": "CPU-only",
+    "runtime": "Python 3.12.0"
+  },
+  "parameters": {
+    "dataset": "ulasan-kuliner-val-1k",
+    "sample_size": 1000,
+    "batch_size": 32,
+    "concurrency": 4,
+    "seed": 42
+  },
+  "metrics": {
+    "latency_p50_ms": 28.4,
+    "latency_p95_ms": 46.1,
+    "throughput_req_per_sec": 82.5,
+    "accuracy_pct": 89.6,
+    "f1_macro": 0.889,
+    "peak_memory_mb": 612.0,
+    "error_rate_pct": 0.0
+  },
+  "notes": "Contoh run referensi struktur template (bukan data eksperimen riil)."
+}
